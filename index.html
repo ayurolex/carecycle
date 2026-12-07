@@ -1,0 +1,782 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CareCycle – Waste Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--side:#0c2a28;--side2:#143b38;--pri:#0f766e;--pri2:#14b8a6;--bg:#f2f6f5;--card:#fff;--tx:#0f2420;--mut:#6a7f7a;--bd:#e4ebe9;--bad:#c2410c;--badbg:#fff1e8;--okbg:#e4f5ee;--warn:#b45309;--warnbg:#fef3c7;--font:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1513;--card:#122320;--tx:#e6f1ee;--mut:#8fa6a1;--bd:#20332f;--badbg:#3a2316;--okbg:#12332b;--bad:#ff9a62;--warnbg:#3a2e10;--warn:#fbbf24}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--tx);font-size:14px}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--side);color:#cfe3df;padding:20px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 22px}.logo{width:40px;height:40px;border-radius:11px;background:var(--pri2);display:grid;place-items:center;color:#06322e;font-size:24px;font-weight:800;flex:none}
+.brand b{display:block;font-size:17px;color:#fff}.brand small{font-size:10px;letter-spacing:.14em;color:#7fb5ad}
+.grp{font-size:11px;letter-spacing:.12em;color:#6fa49c;padding:14px 10px 6px}
+nav button{display:flex;gap:11px;align-items:center;width:100%;text-align:left;border:0;background:none;color:#cfe3df;padding:10px 12px;border-radius:9px;font:inherit;font-weight:500;cursor:pointer}
+nav button:hover{background:#ffffff0f}nav button.on{background:var(--side2);color:#fff;font-weight:600}nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;background:var(--card);border-bottom:1px solid var(--bd);gap:12px}
+.topr{display:flex;align-items:center;gap:12px}
+.user{display:flex;gap:10px;align-items:center}.av{width:38px;height:38px;border-radius:10px;background:var(--okbg);color:var(--pri);display:grid;place-items:center;font-weight:700}
+main{min-width:0}#view{padding:28px 32px 40px;max-width:1180px}
+h1{font-size:30px;margin:4px 0 4px;letter-spacing:-.02em}h3{margin:0;font-size:16px}.mut{color:var(--mut)}.sm{font-size:12px}
+.date{color:var(--pri);font-weight:700;font-size:11px;letter-spacing:.1em}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn:hover{filter:brightness(1.1)}
+.btn.w{background:#fff;color:var(--pri)}.btn.o{background:var(--card);color:var(--pri);border:1px solid var(--bd)}.btn.bad{background:var(--bad);color:#fff}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1.15fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g2e{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px}
+.kpi .l{color:var(--mut);display:flex;justify-content:space-between}.kpi .v{font-size:34px;font-weight:800;margin:18px 0 6px;letter-spacing:-.02em}.kpi .v small{font-size:15px;color:var(--mut);font-weight:600}
+.ic{width:34px;height:34px;border-radius:10px;background:var(--okbg);display:grid;place-items:center;color:var(--pri)}.ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.up{color:var(--pri);font-weight:600;font-size:12px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0}.chipic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none}
+.bar{height:6px;border-radius:4px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;transition:width .6s}
+.fl{flex:1;min-width:0}.rt{text-align:right;min-width:78px}
+.next{background:linear-gradient(150deg,#0f766e,#0a5a54);color:#fff;border:0;position:relative;overflow:hidden}
+.next::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:30px solid #ffffff10}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff30;border-bottom:1px solid #ffffff30;padding:14px 0;margin:14px 0;text-align:center}.stats b{font-size:20px;display:block}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;background:var(--okbg);color:var(--pri)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}th{color:var(--mut);font-weight:600;font-size:12px}.sc{overflow-x:auto}
+.ai{border-left:4px solid var(--pri2)}.ins{padding:10px 12px;background:var(--bg);border-radius:10px;margin-top:8px;display:flex;gap:10px;justify-content:space-between;align-items:center}
+select,input,textarea{font:inherit;padding:10px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx);width:100%}label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:7px 11px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;font:inherit;font-size:12px}.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.scan{height:130px;border-radius:12px;background:#0c2a28;display:grid;place-items:center;font-size:52px;position:relative;overflow:hidden;margin-bottom:10px}
+.scan::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--pri2);box-shadow:0 0 14px var(--pri2);animation:sw 2.2s linear infinite}@keyframes sw{from{top:0}to{top:100%}}
+.res{padding:12px;border-radius:10px;margin-top:10px;font-weight:600}.res.ok{background:var(--okbg);color:var(--pri)}.res.no{background:var(--badbg);color:var(--bad)}
+.gauge{height:90px;width:36px;border-radius:8px;background:var(--bd);position:relative;overflow:hidden;flex:none}.gauge i{position:absolute;bottom:0;left:0;right:0;transition:height .6s}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--side);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none;z-index:99}.toast.s{opacity:1}
+.tg{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top right,#14b8a622,transparent 45%),linear-gradient(135deg,#0c2a28 0%,#143b38 100%)}
+.authbox{width:100%;max-width:920px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.authcard{background:var(--card);border-radius:18px;padding:28px;border:1px solid var(--bd);box-shadow:0 20px 45px rgba(0,0,0,.25)}
+.authhero{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:28px;color:#e6f1ee;display:flex;flex-direction:column;justify-content:space-between}
+.tabs{display:flex;gap:8px;background:var(--bg);padding:4px;border-radius:10px;margin-bottom:16px}.tab{flex:1;border:0;background:none;padding:9px;border-radius:8px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}.tab.on{background:var(--card);color:var(--pri);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.demobtn{width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;font:inherit;display:flex;justify-content:space-between;align-items:center;margin-top:10px}.demobtn:hover{background:rgba(20,184,166,.22);border-color:var(--pri2)}
+.bmw{border-top:5px solid #eab308;padding-top:14px}.thumb{width:46px;height:46px;object-fit:cover;border-radius:8px;border:1px solid var(--bd);cursor:pointer}
+.notif-wrap{position:relative}.notif-pop{position:absolute;right:0;top:46px;width:300px;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:0 14px 32px rgba(0,0,0,.15);padding:12px;z-index:50;display:none}.notif-pop.on{display:block}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.stp{padding:6px;border-radius:8px;background:var(--bg);font-size:11px;text-align:center;color:var(--mut)}.stp.on{background:var(--okbg);color:var(--pri);font-weight:700}
+:focus-visible{outline:2px solid var(--pri2);outline-offset:2px}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;padding:10px}.brand{padding-bottom:8px}.grp{display:none}nav{display:flex;overflow-x:auto;gap:4px}nav button{width:auto;white-space:nowrap}
+.g4,.g3{grid-template-columns:1fr 1fr}.g2,.g2e,.authbox{grid-template-columns:1fr}#view,.top{padding-left:16px;padding-right:16px}.stepper{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.g4,.g3{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.scan::after{animation:none}}
+@media print{aside,.top,.btn,select,input,textarea{display:none!important}.app{display:block}#view{padding:0;max-width:none}}
+</style></head><body>
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+<script>
+const CONFIG={appName:"CareCycle",tagline:"WASTE INTELLIGENCE",hub:{x:8,y:88},accent:"#0f766e"};
+const $=s=>document.querySelector(s),I={
+grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',route:'<path d="M17 3l4 4-4 4M21 7H8a4 4 0 000 8h8"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+bin:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',bldg:'<path d="M4 21V9l8-6 8 6v12zM10 21v-6h4v6"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+tr:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',chk:'<path d="M5 12l5 5 9-10"/>',swap:'<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',sq:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',alert:'<path d="M12 9v4M12 17h.01M10.3 3.6L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.6a2 2 0 00-3.4 0z"/>',
+users:'<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/>'},
+ic=n=>`<svg viewBox="0 0 24 24">${I[n]||I.grid}</svg>`;
+
+const ST=[
+  {k:"inf",n:"Infectious / Anatomical",d:"Yellow / Red bag",c:"#e0675c",e:"🩸",kg:486,bmw:"Yellow / Red",rule:"Human & animal anatomical waste, blood-soaked dressings, soiled cotton swabs (Yellow) or contaminated recyclable IV tubes & catheters (Red).",method:"Incineration / Autoclaving"},
+  {k:"shp",n:"Sharps & Metals",d:"White translucent container",c:"#e6b030",e:"💉",kg:218,bmw:"White (Translucent)",rule:"Needles, syringes with fixed needles, scalpels, blades, and lancets in puncture-proof, leak-proof, tamper-proof containers.",method:"Autoclave / Dry Heat & Shredding"},
+  {k:"pha",n:"Pharmaceutical & Glass",d:"Blue / Yellow container",c:"#8a6fd1",e:"💊",kg:164,bmw:"Blue / Yellow",rule:"Broken/discarded medicine vials, ampoules, metallic implants (Blue) and expired/cytotoxic drugs (Yellow).",method:"Disinfection & Authorized Recycling"},
+  {k:"gen",n:"General / Recyclable",d:"Green bag",c:"#3fa57a",e:"♻️",kg:312,bmw:"General Stream",rule:"Non-contaminated paper packaging, wrappers, and dry municipal hospital waste kept separate from biohazards.",method:"Municipal Recycling"},
+  {k:"che",n:"Chemical / Lab Waste",d:"Special handling",c:"#5b8fd1",e:"🧪",kg:68,bmw:"Yellow (Chemical)",rule:"Disinfectants, lab reagents, microbiology culture plates, and liquid chemical waste requiring pre-treatment.",method:"Chemical Pre-Treatment & Incineration"}
+];
+
+const SITES=[
+  {n:"Northside Medical Center",x:70,y:22,ok:412,t:430},
+  {n:"Riverside Clinic",x:30,y:30,ok:188,t:200},
+  {n:"St. Mary’s Hospital",x:82,y:60,ok:530,t:545},
+  {n:"Lakeview Pediatrics",x:18,y:58,ok:120,t:130},
+  {n:"Eastgate Labs",x:60,y:80,ok:241,t:262},
+  {n:"Central Dialysis",x:48,y:48,ok:95,t:99}
+];
+
+const ITEMS={
+  "Blood-soaked dressing":"inf","Used gauze":"inf","Anatomical waste":"inf","IV tubing":"inf","Catheter":"inf","Urine bag":"inf","Surgical gloves":"inf",
+  "Needle":"shp","Scalpel blade":"shp","Lancet":"shp","Suture needle":"shp","Broken ampoule":"shp",
+  "Expired tablets":"pha","Vial of antibiotics":"pha","Glass medicine vial":"pha","Metallic implant":"pha",
+  "Paper packaging":"gen","Plastic wrapper":"gen",
+  "Solvent bottle":"che","Lab reagent":"che","Lab culture plate":"che"
+};
+
+let rs=7;const rnd=()=>(rs=(rs*9301+49297)%233280)/233280;
+const bins=Array.from({length:12},(_,i)=>({id:"SB-"+(101+i),s:i%6,k:ST[i%5].k,f:18+rnd()*70,r:.6+rnd()*2.6,on:i!=3&&i!=9}));
+const today=()=>new Date().toISOString().slice(0,10);
+
+let S={
+  view:"overview",
+  cfg:{appName:CONFIG.appName,tagline:CONFIG.tagline,accent:CONFIG.accent,streams:ST.map(s=>s.n)},
+  log:[
+    {id:"WB-2041",s:0,k:"inf",kg:42,h:6,dept:"Operation Theatre",notes:"Double-bagged biohazard",by:"Dr. Priya Nair",done:false},
+    {id:"WB-2040",s:2,k:"shp",kg:18,h:20,dept:"Emergency Ward",notes:"Locked sharps box",by:"Dr. Priya Nair",done:false},
+    {id:"WB-2039",s:4,k:"pha",kg:12,h:55,dept:"Pathology Lab",notes:"Expired antibiotic vials",by:"Dr. Priya Nair",done:false},
+    {id:"WB-2038",s:1,k:"gen",kg:64,h:9,dept:"Reception & Stores",notes:"Clean packaging",by:"Dr. Priya Nair",done:true}
+  ],
+  order:[0,1,2,3,4,5],
+  customRoutes:[
+    {id:"CR-1",name:"Morning Express Route",vehicle:"KA-01-BM-204",driver:"Suresh Patil",stops:[0,1,2]}
+  ],
+  km:null,prog:64,pick:18,
+  set:{lim:48,fill:80,auto:true},
+  item:null,ok:964,tot:1000,
+  seq:2042,pseq:306,iseq:103,tseq:202,
+  pk:[
+    {id:"PK-301",s:0,k:"inf",d:today(),slot:"08:00 AM - 10:00 AM",pri:"Urgent",kg:42,ckg:null,st:"Pending",drv:null,veh:null,mnf:null,cert:null},
+    {id:"PK-302",s:2,k:"shp",d:today(),slot:"10:00 AM - 12:00 PM",pri:"Normal",kg:18,ckg:null,st:"Accepted",drv:"Suresh Patil",veh:"KA-01-BM-204",mnf:null,cert:null},
+    {id:"PK-303",s:4,k:"pha",d:today(),slot:"02:00 PM - 04:00 PM",pri:"Emergency",kg:12,ckg:null,st:"In Progress",drv:"Suresh Patil",veh:"KA-01-BM-204",mnf:null,cert:null},
+    {id:"PK-304",s:1,k:"gen",d:today(),slot:"04:00 PM - 06:00 PM",pri:"Normal",kg:64,ckg:63.5,st:"Collected",drv:"Suresh Patil",veh:"KA-01-BM-204",mnf:"MNF-304",cert:null},
+    {id:"PK-305",s:0,k:"shp",d:today(),slot:"08:00 AM - 10:00 AM",pri:"Normal",kg:25,ckg:25.2,st:"Completed",drv:"Suresh Patil",veh:"KA-01-BM-204",mnf:"MNF-305",cert:"CERT-BMW-2026-8841"}
+  ],
+  inc:[
+    {id:"INC-101",s:4,title:"Overdue storage warning (>48h)",sev:"High",desc:"WB-2039 at Eastgate Labs exceeded 48h biomedical storage limit.",st:"Open",by:"System Monitor"},
+    {id:"INC-102",s:1,title:"Mis-segregated syringe found in General bin",sev:"Medium",desc:"Refresher briefing scheduled for nursing block.",st:"Resolved",by:"Dr. Priya Nair"}
+  ],
+  trainings:[
+    {id:"TR-201",s:4,topic:"India BMW Rules 2016 Color Coding",date:today(),trainer:"Alex Morgan",st:"Scheduled"}
+  ],
+  monthly:[
+    {m:"Jul",kg:890},{m:"Aug",kg:960},{m:"Sep",kg:1040},{m:"Oct",kg:1120},{m:"Nov",kg:1190},{m:"Dec",kg:1266}
+  ],
+  reportPeriod:"monthly",
+  reportSite:"all"
+};
+S.log.forEach(l=>l.t0=Date.now());
+
+let USER=null,USERS=[],ACTIVITY=[],AUTH_TAB="login",PENDING_IMG=null,EDIT_SITE_IDX=null;
+
+const sk=k=>ST.find(x=>x.k===k)||ST[0];
+const streamName=k=>{const idx=ST.findIndex(x=>x.k===k);return (S.cfg&&S.cfg.streams&&S.cfg.streams[idx])||sk(k).n};
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)*.32;
+const routeKm=o=>{let p=CONFIG.hub,t=0;o.forEach(i=>{if(SITES[i]){t+=dist(p,SITES[i]);p=SITES[i]}});return t+dist(p,CONFIG.hub)};
+const todayHours=l=>l.h+(Date.now()-(l.t0||Date.now()))/36e5;
+const H=todayHours,od=l=>!l.done&&H(l)>S.set.lim;
+const hrs=b=>(100-b.f)/b.r,acc=()=>(100*S.ok/Math.max(1,S.tot)).toFixed(1);
+const over=()=>S.log.filter(od),hot=()=>bins.filter(b=>b.on&&(b.f>=S.set.fill||hrs(b)<5)&&!S.pk.some(p=>p.st=="Pending"&&p.s==b.s&&p.k==b.k));
+const siteOpts=()=>SITES.map((s,i)=>`<option value="${i}">${s.n}</option>`).join("");
+const streamOpts=()=>ST.map(s=>`<option value="${s.k}">${streamName(s.k)}</option>`).join("");
+
+const toast=m=>{const t=$("#toast");t.textContent=m;t.className="toast s";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="toast",2600)};
+
+function applyThemeCfg(){
+  const accColor=(S.cfg&&S.cfg.accent)||CONFIG.accent;
+  document.documentElement.style.setProperty("--pri",accColor);
+}
+
+async function apiCall(action,payload=null){
+  const opts={method:payload?"POST":"GET",headers:{"Content-Type":"application/json"}};
+  if(payload)opts.body=JSON.stringify(payload);
+  const res=await fetch("api.php?action="+encodeURIComponent(action),opts);
+  const data=await res.json();
+  if(!data.ok)throw new Error(data.error||"Request failed");
+  return data;
+}
+
+const KEY="carecycle.phpcache.v1";
+let saveTimer=null;
+function save(actionName=null,details=null){
+  try{localStorage.setItem(KEY,JSON.stringify({S,bins,SITES}))}catch(e){}
+  if(!USER)return;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    try{
+      await apiCall("save",{state:{S,bins,SITES},logEvent:actionName?{action:actionName,details}:null});
+      if(actionName)ACTIVITY.unshift({actor:USER.full_name,role:USER.role,action:actionName,details,created_at:new Date().toISOString().slice(0,19).replace("T"," ")});
+    }catch(e){}
+  },200);
+}
+
+function addPk(s,k,d,quiet,extra={}){
+  if(S.pk.some(p=>p.st=="Pending"&&p.s==s&&p.k==k&&!extra.force))return quiet||toast("Pickup already scheduled for that site and stream");
+  S.pk.unshift({
+    id:"PK-"+(S.pseq++),s,k,d:d||today(),
+    slot:extra.slot||"10:00 AM - 12:00 PM",
+    pri:extra.pri||"Normal",
+    kg:extra.kg||15,ckg:null,
+    st:"Pending",drv:null,veh:null,mnf:null,cert:null
+  });
+  quiet||toast("Pickup scheduled");
+}
+
+function getNavForRole(role){
+  const all=[
+    ["overview","Overview","grid",["admin","staff","driver"]],
+    ["tracking","Waste tracking","list",["admin","staff","driver"]],
+    ["routes","Pickups & routes","route",["admin","staff","driver"]],
+    ["compliance","Compliance & BMW","shield",["admin","staff","driver"]],
+    ["reports","Reports & analytics","chart",["admin","staff","driver"]],
+    ["incidents","Incidents","alert",["admin","staff","driver"]],
+    ["G","MANAGEMENT","",["admin","staff","driver"]],
+    ["bins","Smart bins","bin",["admin","staff"]],
+    ["sites","Healthcare sites","bldg",["admin","staff"]],
+    ["users","Users","users",["admin"]],
+    ["activity","Activity log","clock",["admin","staff","driver"]],
+    ["profile","My profile","user",["admin","staff","driver"]],
+    ["settings","Settings","gear",["admin","staff"]],
+    ["about","About","info",["admin","staff","driver"]]
+  ];
+  return all.filter(n=>n[0]==="G"||n[3].includes(role));
+}
+
+function renderAuth(){
+  $("#root").innerHTML=`<div class="auth"><div class="authbox">
+    <div class="authhero">
+      <div>
+        <div class="brand" style="padding:0 0 18px"><div class="logo">+</div><div><b>${CONFIG.appName}</b><small>${CONFIG.tagline}</small></div></div>
+        <h1 style="color:#fff;font-size:28px;margin:0 0 10px">AI-Assisted Biomedical Waste Management</h1>
+        <p style="color:#cfe3df;line-height:1.6;margin:0 0 18px">Segregation intelligence, smart-bin monitoring, 5-stage pickup tracking, route optimisation, and BMW Rules 2016 compliance in one unified platform.</p>
+        <div class="sm" style="color:#7fb5ad;font-weight:700;letter-spacing:.1em;margin-bottom:6px">ONE-CLICK DEMO ACCOUNTS</div>
+        <button class="demobtn" data-demo="admin" data-pw="admin123"><span><b>System Admin</b><br><span class="sm" style="color:#cfe3df">Full network, users, sites &amp; settings</span></span><span class="pill">admin / admin123</span></button>
+        <button class="demobtn" data-demo="staff" data-pw="staff123"><span><b>Hospital Staff</b><br><span class="sm" style="color:#cfe3df">Log waste, AI scan, request pickups &amp; reports</span></span><span class="pill">staff / staff123</span></button>
+        <button class="demobtn" data-demo="driver" data-pw="driver123"><span><b>Collection Driver</b><br><span class="sm" style="color:#cfe3df">Accept pickups, 5-stage collection &amp; route map</span></span><span class="pill">driver / driver123</span></button>
+      </div>
+      <div class="sm" style="color:#8fbfb7;margin-top:20px">Connected to MySQL (<code>carecycle</code>) via PHP 8 PDO &amp; bcrypt sessions.</div>
+    </div>
+    <div class="authcard">
+      <div class="tabs">
+        <button class="tab ${AUTH_TAB==="login"?"on":""}" data-authtab="login">Sign In</button>
+        <button class="tab ${AUTH_TAB==="register"?"on":""}" data-authtab="register">Create User</button>
+      </div>
+      <div id="authErr" class="res no" style="display:none;margin:0 0 12px"></div>
+      ${AUTH_TAB==="login"?`
+        <h3 style="margin-bottom:4px">Welcome back</h3>
+        <div class="sm mut" style="margin-bottom:14px">Sign in with a username or demo email (no strict email validation required).</div>
+        <form id="loginForm" novalidate>
+          <label>Username or Demo Email</label>
+          <input id="lUser" type="text" placeholder="admin or demo@hospital.local" required>
+          <label>Password</label>
+          <input id="lPass" type="password" placeholder="Enter password" required>
+          <button class="btn" type="submit" style="width:100%;margin-top:16px">Sign In to ${CONFIG.appName}</button>
+        </form>
+      `:`
+        <h3 style="margin-bottom:4px">Create a new user</h3>
+        <div class="sm mut" style="margin-bottom:10px">Register Hospital Staff, Collection Driver, or Admin into MySQL.</div>
+        <form id="regForm" novalidate>
+          <label>Full Name *</label>
+          <input id="rName" type="text" placeholder="Dr. Kavita Mehta" required>
+          <div class="grid g2e">
+            <div><label>Demo Email / Username *</label><input id="rUser" type="text" placeholder="kavita@demo" required></div>
+            <div><label>Phone</label><input id="rPhone" type="text" placeholder="+91 98220 12345"></div>
+          </div>
+          <div class="grid g2e">
+            <div><label>Role *</label><select id="rRole"><option value="staff">Hospital Staff</option><option value="driver">Collection Driver</option><option value="admin">System Admin</option></select></div>
+            <div><label>Assigned Site</label><select id="rSite">${siteOpts()}</select></div>
+          </div>
+          <div id="rVehWrap" style="display:none"><label>Vehicle Number (Drivers)</label><input id="rVeh" type="text" placeholder="KA-01-BM-409"></div>
+          <label>Password * (min 4 chars)</label>
+          <input id="rPass" type="password" placeholder="Create password" required>
+          <button class="btn" type="submit" style="width:100%;margin-top:14px">Create Account &amp; Sign In</button>
+        </form>
+      `}
+    </div>
+  </div></div>`;
+
+  document.querySelectorAll("[data-authtab]").forEach(b=>b.onclick=()=>{AUTH_TAB=b.dataset.authtab;renderAuth()});
+  document.querySelectorAll("[data-demo]").forEach(b=>b.onclick=async()=>{
+    try{
+      const r=await apiCall("login",{username:b.dataset.demo,password:b.dataset.pw});
+      await onSignedIn(r.user);
+    }catch(err){showAuthErr(err.message)}
+  });
+
+  const lf=$("#loginForm");
+  if(lf)lf.onsubmit=async e=>{
+    e.preventDefault();
+    try{
+      const r=await apiCall("login",{username:$("#lUser").value.trim(),password:$("#lPass").value});
+      await onSignedIn(r.user);
+    }catch(err){showAuthErr(err.message)}
+  };
+
+  const rf=$("#regForm");
+  if(rf){
+    $("#rRole").onchange=()=>{$("#rVehWrap").style.display=$("#rRole").value==="driver"?"block":"none"};
+    rf.onsubmit=async e=>{
+      e.preventDefault();
+      try{
+        const r=await apiCall("register",{
+          full_name:$("#rName").value.trim(),
+          username:$("#rUser").value.trim(),
+          email:$("#rUser").value.trim(),
+          phone:$("#rPhone").value.trim(),
+          role:$("#rRole").value,
+          site_index:+$("#rSite").value,
+          vehicle_no:$("#rVeh").value.trim(),
+          password:$("#rPass").value
+        });
+        toast("Account created!");
+        await onSignedIn(r.user);
+      }catch(err){showAuthErr(err.message)}
+    };
+  }
+}
+
+function showAuthErr(msg){
+  const el=$("#authErr");
+  if(el){el.textContent=msg;el.style.display="block"}
+}
+
+async function onSignedIn(user){
+  USER=user;
+  try{
+    const d=await apiCall("load");
+    if(d.state){
+      if(d.state.S)Object.assign(S,d.state.S,{view:"overview"});
+      if(d.state.bins&&d.state.bins.length){bins.length=0;bins.push(...d.state.bins)}
+      if(d.state.SITES&&d.state.SITES.length){SITES.length=0;SITES.push(...d.state.SITES)}
+    }
+    USERS=d.users||[];
+    ACTIVITY=d.activity||[];
+  }catch(e){}
+  applyThemeCfg();
+  renderShell();
+}
+
+const PK=()=>`<div class="grid g2" style="margin-top:16px"><div class="card"><h3>Schedule pickup</h3>
+<label>Site</label><select id="psite">${siteOpts()}</select>
+<label>Stream</label><select id="pk">${streamOpts()}</select>
+<div class="grid g2e">
+  <div><label>Estimated Weight (kg)</label><input id="pkg" type="number" min="1" step="0.5" value="20"></div>
+  <div><label>Priority</label><select id="ppri"><option value="Normal">Normal</option><option value="Urgent">Urgent</option><option value="Emergency">Emergency</option></select></div>
+</div>
+<div class="grid g2e">
+  <div><label>Date</label><input type="date" id="pdate" value="${today()}"></div>
+  <div><label>Time Slot</label><select id="pslot"><option>08:00 AM - 10:00 AM</option><option selected>10:00 AM - 12:00 PM</option><option>02:00 PM - 04:00 PM</option><option>04:00 PM - 06:00 PM</option></select></div>
+</div>
+<button class="btn" style="margin-top:14px;width:100%" id="addpk">Schedule Pickup</button></div>
+<div class="card sc"><h3 style="margin-bottom:8px">Pickup queue &amp; 5-stage tracking</h3><table><tr><th>ID</th><th>Site &amp; Priority</th><th>Stream / Wt</th><th>Status</th><th>Action</th></tr>${S.pk.slice(0,15).map(p=>{
+  const canDriver=(USER.role==="driver"||USER.role==="admin");
+  const stPill=p.st==="Completed"?"":(p.st==="Pending"||p.st==="Rejected"?"bad":"warn");
+  let act=`<span class="sm mut">${p.cert?`<button class="btn o sm" data-cert="${p.id}">Cert</button>`:p.drv||"Awaiting"}</span>`;
+  if(canDriver){
+    if(p.st==="Pending")act=`<button class="btn sm" data-pstep="${p.id}:Accepted">Accept</button> <button class="btn o sm" data-pstep="${p.id}:Rejected">Reject</button>`;
+    else if(p.st==="Accepted")act=`<button class="btn o sm" data-pstep="${p.id}:In Progress">In Progress</button>`;
+    else if(p.st==="In Progress")act=`<button class="btn sm" data-col="${p.id}">Collect</button>`;
+    else if(p.st==="Collected")act=`<button class="btn sm" data-pstep="${p.id}:Completed">Complete</button>`;
+  }
+  return `<tr><td><b>${p.id}</b><div class="sm mut">${p.d}</div></td><td>${SITES[p.s]?.n||"Site"}<div class="sm mut">${p.pri||"Normal"} &bull; ${p.slot||""}</div></td><td>${streamName(p.k).split(" /")[0]}<div class="sm mut">${p.ckg?p.ckg+" kg (actual)":(p.kg||15)+" kg est."}</div></td><td><span class="pill ${stPill}">${p.st}</span></td><td>${act} <button class="btn o sm" title="Delete" data-delpk="${p.id}">✕</button></td></tr>`;
+}).join("")}</table></div></div>`;
+
+function buildMonthlySvg(){
+  const max=Math.max(...S.monthly.map(x=>x.kg),100);
+  return `<svg viewBox="0 0 420 150" style="width:100%;height:150px">${S.monthly.map((m,i)=>{
+    const h=Math.round((m.kg/max)*95),x=24+i*64,y=115-h;
+    return `<rect x="${x}" y="${y}" width="36" height="${h}" rx="6" fill="var(--pri2)" opacity="${i===S.monthly.length-1?1:.68}"/><text x="${x+18}" y="${y-6}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--tx)">${m.kg}</text><text x="${x+18}" y="135" text-anchor="middle" font-size="11" fill="var(--mut)">${m.m}</text>`;
+  }).join("")}</svg>`;
+}
+
+const V={
+overview(){
+  const tot=S.log.reduce((a,l)=>a+l.kg,0)+1130,on=bins.filter(b=>b.on).length,h=hot(),sc=S.prog/100*5|0;
+  const pendingCnt=S.pk.filter(p=>["Pending","Accepted","In Progress"].includes(p.st)).length;
+  const firstName=(USER?.full_name||"Alex").split(" ")[0];
+  return `<div class="head"><div><div class="date">${new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}).toUpperCase()}</div><h1>Good morning, ${firstName}</h1><div class="mut">Here’s what’s happening across your healthcare network today (${USER.role.toUpperCase()}).</div></div><div style="display:flex;gap:8px"><button class="btn o" data-go="reports">Reports</button><button class="btn" data-go="tracking">+ Log waste</button></div></div>
+  <div class="grid g4"><div class="card kpi"><div class="l">Waste collected this month<span class="ic">${ic("tr")}</span></div><div class="v">${tot.toLocaleString()} <small>kg</small></div><span class="up">↑ 12.8% vs. last month</span></div>
+  <div class="card kpi"><div class="l">Active pickups<span class="ic">${ic("swap")}</span></div><div class="v">${pendingCnt}</div><span class="up">${S.pk.filter(p=>p.st=="Pending"&&p.d<=today()).length} pending today</span> <span class="mut sm">across ${SITES.length} sites</span></div>
+  <div class="card kpi"><div class="l">Segregation accuracy<span class="ic">${ic("chk")}</span></div><div class="v">${acc()}<small>%</small></div><span class="up">AI-checked at source</span></div>
+  <div class="card kpi"><div class="l">Active smart bins<span class="ic">${ic("sq")}</span></div><div class="v">${on} <small>/ ${bins.length}</small></div><span class="up">${Math.round(100*on/Math.max(1,bins.length))}% online</span> <span class="mut sm">${bins.length-on+h.length} need attention</span></div></div>
+  <div class="grid g2" style="margin-top:16px"><div class="card"><div style="display:flex;justify-content:space-between"><h3>Waste by stream</h3><a class="up" href="#tracking" data-go="tracking">+ Record waste</a></div><div class="sm mut">Collected weight · live bin capacity</div>
+  ${ST.map(s=>{const bb=bins.filter(b=>b.k==s.k),cap=bb.length?Math.round(bb.reduce((a,b)=>a+b.f,0)/bb.length):0,kg=s.kg+S.log.filter(l=>l.k==s.k).reduce((a,l)=>a+l.kg,0);
+  return `<div class="row"><div class="chipic" style="background:${s.c}22">${s.e}</div><div class="fl"><b>${streamName(s.k)}</b><div class="sm mut">${s.d} · ${cap}% of capacity</div><div class="bar" style="margin-top:6px"><i style="width:${cap}%;background:${s.c}"></i></div></div><div class="rt"><b>${kg} kg</b><div class="sm mut">${Math.round(100*kg/tot)}% of total</div></div></div>`}).join("")}</div>
+  <div style="display:grid;gap:16px"><div class="card next"><div style="display:flex;justify-content:space-between"><h3>Next collection</h3>↗</div><div class="sm" style="opacity:.8">Your nearest scheduled pickup</div><div class="sm" style="margin-top:14px;opacity:.8">ROUTE CC-204 · IN PROGRESS</div><h2 style="margin:4px 0">${SITES[S.order[0]]?.n||SITES[0].n}</h2><div class="sm">Biohazard + Sharps · Dock 2</div>
+  <div class="stats"><div><b>10:45 AM</b><span class="sm">Estimated arrival</span></div><div><b>${(routeKm(S.order)*(1-S.prog/100)).toFixed(1)} km</b><span class="sm">Distance remaining</span></div><div><b>${sc} / 5</b><span class="sm">Stops completed</span></div></div>
+  <div style="display:flex;justify-content:space-between" class="sm"><span>Route progress</span><span>${S.prog|0}%</span></div><div class="bar" style="background:#ffffff30;margin:6px 0 16px"><i style="width:${S.prog}%;background:#7ff0dd"></i></div><button class="btn w" data-go="routes">+ Schedule pickup</button></div>
+  <div class="card ai"><h3>🧠 AI insights</h3><div class="sm mut">Predictions from live bin sensors</div>
+  ${h.slice(0,3).map(b=>`<div class="ins"><span><b>${b.id}</b> · ${streamName(b.k).split(" /")[0]} at ${SITES[b.s]?.n}<br><span class="sm mut">${b.f>=100?"Full":"Full in ~"+Math.max(.1,hrs(b)).toFixed(1)+" h"} — pickup recommended</span></span><button class="btn o sm" data-auto="${b.id}">Auto-schedule</button></div>`).join("")||'<div class="ins">All bins healthy.</div>'}
+  <div class="ins"><span>Lowest accuracy: <b>${[...SITES].sort((a,b)=>(a.t?a.ok/a.t:1)-(b.t?b.ok/b.t:1))[0].n}</b><br><span class="sm mut">Schedule a staff refresher</span></span><button class="btn o sm" data-go="sites">Train</button></div></div></div></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Monthly waste collection trend (kg)</h3><div class="sm mut" style="margin-bottom:8px">6-month biomedical generation volume</div>${buildMonthlySvg()}</div>
+    <div class="card"><h3>Recent activity</h3><div class="sm mut" style="margin-bottom:8px">Live audit log across roles</div>${(ACTIVITY.slice(0,4).map(a=>`<div class="ins"><span><b>${a.action}</b> · ${a.actor}<br><span class="sm mut">${a.details}</span></span><span class="sm mut">${(a.created_at||"").slice(11,16)}</span></div>`).join(""))||'<div class="ins">No recent events yet.</div>'}</div>
+  </div>`;
+},
+tracking(){
+  return `<div class="head"><div><h1>Waste tracking</h1><div class="mut">Scan items with AI at the bin and log bagged waste with image evidence &amp; QR record.</div></div><button class="btn o" id="csv">⬇ Export CSV</button></div>
+  <div class="grid g2"><div class="card"><h3>AI segregation check</h3><div class="sm mut">Simulates the camera classifier on the smart bin</div><div class="scan">${S.item?"🔎":"📷"}</div>
+  <div class="chips">${Object.keys(ITEMS).map(i=>`<button class="chip ${S.item==i?"on":""}" data-item="${i}">${i}</button>`).join("")}</div>
+  <label>Site</label><select id="ssite">${siteOpts()}</select>
+  <label>Bin the staff member chose</label><select id="sbin">${ST.map(s=>`<option value="${s.k}">${s.d} · ${streamName(s.k)}</option>`).join("")}</select>
+  <button class="btn" style="margin-top:14px;width:100%" id="scan">Scan item</button><div id="res"></div></div>
+  <div class="card"><h3>Log bagged waste</h3><div class="sm mut">Creates a QR-tagged record saved to MySQL</div>
+  <div class="grid g2e">
+    <div><label>Site</label><select id="lsite">${siteOpts()}</select></div>
+    <div><label>Stream / Bin Color</label><select id="lk">${streamOpts()}</select></div>
+  </div>
+  <div class="grid g2e">
+    <div><label>Weight (kg)</label><input id="lkg" type="number" min="0.1" step="0.1" placeholder="e.g. 12.5"></div>
+    <div><label>Department / Ward</label><input id="ldept" type="text" placeholder="e.g. ICU / OT"></div>
+  </div>
+  <label>Upload Waste Image (Optional)</label><input id="limg" type="file" accept="image/*">
+  <label>Notes</label><input id="lnotes" type="text" placeholder="Barcoded &amp; double-bagged">
+  <div class="tg" style="padding:8px 0"><span>Auto-schedule pickup for this batch</span><input id="lauto" type="checkbox" style="width:auto"></div>
+  <button class="btn" style="margin-top:10px;width:100%" id="logb">Create record</button></div></div>
+  <div class="card sc" style="margin-top:16px"><h3 style="margin-bottom:8px">Recent records</h3><table><tr><th>QR</th><th>Photo</th><th>Site &amp; Dept</th><th>Stream</th><th>Weight</th><th>Stored</th><th>Status</th><th></th></tr>
+  ${S.log.map(l=>`<tr><td><b>${l.id}</b></td><td>${l.img?`<img src="${l.img}" class="thumb" onclick="window.open('${l.img}')">`:'<span class="sm mut">—</span>'}</td><td>${SITES[l.s]?.n||"Site"}<div class="sm mut">${l.dept||"General"}</div></td><td>${streamName(l.k)}</td><td>${l.kg} kg</td><td>${l.done?"—":H(l).toFixed(0)+" h"}</td><td><span class="pill ${od(l)?"bad":""}">${l.done?"Collected":od(l)?"Overdue":"Within limit"}</span></td><td>${l.done?"":`<button class="btn o sm" data-done="${l.id}">Collect</button>`}</td></tr>`).join("")}</table></div>`;
+},
+routes(){
+  const m=S.order.map(i=>SITES[i]).filter(Boolean),pts=[CONFIG.hub,...m,CONFIG.hub].map(p=>p.x*4+","+p.y*3.2).join(" ");
+  return `<div class="head"><div><h1>Pickups &amp; routes</h1><div class="mut">AI route optimiser, custom collection routes, and 5-stage pickup tracking.</div></div><button class="btn" id="opt">⚡ Optimise route</button></div>
+  <div class="grid g2"><div class="card"><svg viewBox="0 0 400 320" style="width:100%;background:var(--bg);border-radius:12px"><polyline points="${pts}" fill="none" stroke="#14b8a6" stroke-width="3" stroke-dasharray="7 5"/>
+  <rect x="${CONFIG.hub.x*4-9}" y="${CONFIG.hub.y*3.2-9}" width="18" height="18" rx="4" fill="#0c2a28"/>${m.map((p,i)=>`<circle cx="${p.x*4}" cy="${p.y*3.2}" r="13" fill="#0f766e"/><text x="${p.x*4}" y="${p.y*3.2+5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">${i+1}</text>`).join("")}</svg>
+  <div class="sm mut" style="margin-top:8px">Square = treatment hub. Total route: <b>${routeKm(S.order).toFixed(1)} km</b>${S.km?` · saved <b style="color:var(--pri)">${S.km.toFixed(1)} km</b>`:""}</div></div>
+  <div class="card"><h3>Stops</h3>${m.map((p,i)=>`<div class="row"><div class="chipic" style="background:var(--okbg);color:var(--pri);font-weight:800">${i+1}</div><div class="fl"><b>${p.n}</b><div class="sm mut">${bins.filter(b=>b.s==SITES.indexOf(p)).length} bins · ${(8+i*.75).toFixed(2).replace(".25",":15").replace(".5",":30").replace(".75",":45").replace(".00",":00")} AM window</div></div><span class="pill ${i<(S.prog/20|0)?"":"bad"}">${i<(S.prog/20|0)?"Done":"Pending"}</span></div>`).join("")}</div></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Create custom route</h3>
+      <label>Route Name</label><input id="crName" placeholder="e.g. South Zone Afternoon">
+      <div class="grid g2e"><div><label>Vehicle</label><input id="crVeh" placeholder="KA-01-BM-312"></div><div><label>Driver</label><input id="crDrv" placeholder="Arjun Verma"></div></div>
+      <label>Select Stops</label><div class="chips" id="crStops">${SITES.map((s,i)=>`<label style="display:inline-flex;align-items:center;gap:4px;margin:2px 6px 2px 0;color:var(--tx)"><input type="checkbox" value="${i}" style="width:auto" checked> ${s.n.split(" ")[0]}</label>`).join("")}</div>
+      <button class="btn" style="margin-top:14px;width:100%" id="addcr">Create route</button>
+    </div>
+    <div class="card"><h3>Custom routes</h3>
+      ${(S.customRoutes||[]).map(cr=>`<div class="ins"><div><b>${cr.name}</b><div class="sm mut">${cr.vehicle} &bull; ${cr.driver} &bull; ${cr.stops.length} stops (${routeKm(cr.stops).toFixed(1)} km)</div></div><div style="display:flex;gap:4px"><button class="btn o sm" data-optcr="${cr.id}">Optimise</button><button class="btn o sm" data-delcr="${cr.id}">✕</button></div></div>`).join("")||'<div class="mut sm">No custom routes yet.</div>'}
+    </div>
+  </div>
+  ${PK()}`;
+},
+compliance(){
+  const o=over(),sc=Math.max(0,Math.round(100-o.length*12-(100-acc())*1.5)),R=[["Colour-coded segregation (BMW Rules 2016)",acc()>=95],["QR/barcode on every bag",true],[`Storage within ${S.set.lim} h`,!o.length],["Treatment records maintained",true]];
+  return `<div class="head"><div><h1>Compliance &amp; BMW Rules 2016</h1><div class="mut">Automatic checks against India Bio-Medical Waste Management Rules.</div></div></div>
+  <div class="grid g2"><div class="card" style="text-align:center"><svg viewBox="0 0 120 120" width="190"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--bd)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="${sc>85?"#14b8a6":"#e0675c"}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${3.14*sc} 314" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="var(--tx)">${sc}</text></svg><h3>Compliance score</h3></div>
+  <div class="card"><h3>Rule checks</h3>${R.map(r=>`<div class="tg"><span>${r[0]}</span><span class="pill ${r[1]?"":"bad"}">${r[1]?"Pass":"Action needed"}</span></div>`).join("")}${o.map(l=>`<div class="ins">${l.id} at ${SITES[l.s]?.n} stored ${H(l).toFixed(0)} h (limit ${S.set.lim} h)</div>`).join("")}</div></div>
+  <div class="grid g4" style="margin-top:16px">
+    <div class="card bmw" style="border-top-color:#eab308"><b>Yellow Bin</b><div class="sm mut" style="margin:6px 0">Anatomical waste, soiled dressings, expired medicines, lab cultures.</div><span class="pill warn">Incineration / Plasma</span></div>
+    <div class="card bmw" style="border-top-color:#dc2626"><b>Red Bin</b><div class="sm mut" style="margin:6px 0">Contaminated recyclables: IV tubing, catheters, gloves, urine bags, syringes (no needles).</div><span class="pill bad">Autoclave &amp; Recycle</span></div>
+    <div class="card bmw" style="border-top-color:#64748b"><b>White (Translucent)</b><div class="sm mut" style="margin:6px 0">Waste sharps: needles, fixed-needle syringes, scalpels, blades.</div><span class="pill">Puncture-Proof Sterilize</span></div>
+    <div class="card bmw" style="border-top-color:#2563eb"><b>Blue Box / Container</b><div class="sm mut" style="margin:6px 0">Broken/discarded medicine vials, ampoules, metallic body implants.</div><span class="pill">Disinfect &amp; Recycle</span></div>
+  </div>`;
+},
+reports(){
+  const fSite=S.reportSite==="all"?null:+S.reportSite;
+  const filteredLog=S.log.filter(l=>fSite===null||l.s===fSite);
+  const filteredPk=S.pk.filter(p=>fSite===null||p.s===fSite);
+  const totalGen=filteredLog.reduce((a,l)=>a+l.kg,0)+(fSite===null?1130:0);
+  const totalCol=filteredPk.filter(p=>["Collected","Completed"].includes(p.st)).reduce((a,p)=>a+(p.ckg||p.kg||0),0);
+  const pendingPk=filteredPk.filter(p=>["Pending","Accepted","In Progress"].includes(p.st)).length;
+  const certs=filteredPk.filter(p=>p.cert);
+  return `<div class="head"><div><h1>Reports &amp; Analytics</h1><div class="mut">Daily, weekly, monthly, hospital-wise &amp; category-wise waste disposal reports.</div></div><div style="display:flex;gap:8px"><button class="btn o" id="csv">⬇ Export CSV</button><button class="btn o" id="backup">⬇ Backup JSON</button><button class="btn" onclick="window.print()">🖨 Print / PDF</button></div></div>
+  <div class="card" style="margin-bottom:16px"><div class="grid g2e">
+    <div><label>Report Granularity</label><select id="repPeriod"><option value="daily" ${S.reportPeriod==="daily"?"selected":""}>Daily Collection</option><option value="weekly" ${S.reportPeriod==="weekly"?"selected":""}>Weekly Collection</option><option value="monthly" ${S.reportPeriod==="monthly"?"selected":""}>Monthly Collection</option></select></div>
+    <div><label>Filter Healthcare Site</label><select id="repSite"><option value="all">All Healthcare Sites</option>${siteOpts()}</select></div>
+  </div></div>
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card kpi"><div class="l">Total Generated</div><div class="v">${totalGen.toFixed(1)} <small>kg</small></div></div>
+    <div class="card kpi"><div class="l">Total Collected</div><div class="v">${totalCol.toFixed(1)} <small>kg</small></div></div>
+    <div class="card kpi"><div class="l">Completed Pickups</div><div class="v">${filteredPk.filter(p=>p.st==="Completed").length}</div></div>
+    <div class="card kpi"><div class="l">Pending Pickups</div><div class="v">${pendingPk}</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card sc"><h3>Site-wise waste generation</h3><table style="margin-top:8px"><tr><th>Site</th><th>Batches</th><th>Logged (kg)</th><th>Accuracy</th></tr>
+      ${SITES.map((s,i)=>{const sLog=S.log.filter(l=>l.s===i);const w=sLog.reduce((a,l)=>a+l.kg,0);return `<tr><td><b>${s.n}</b></td><td>${sLog.length}</td><td>${w.toFixed(1)} kg</td><td>${(s.t?100*s.ok/s.t:100).toFixed(1)}%</td></tr>`}).join("")}
+    </table></div>
+    <div class="card sc"><h3>Category-wise statistics</h3><table style="margin-top:8px"><tr><th>Stream</th><th>Batches</th><th>Total (kg)</th><th>Method</th></tr>
+      ${ST.map(st=>{const cLog=filteredLog.filter(l=>l.k===st.k);const w=(fSite===null?st.kg:0)+cLog.reduce((a,l)=>a+l.kg,0);return `<tr><td><b>${streamName(st.k)}</b></td><td>${cLog.length}</td><td>${w.toFixed(1)} kg</td><td class="sm mut">${st.method}</td></tr>`}).join("")}
+    </table></div>
+  </div>
+  <div class="card sc" style="margin-top:16px"><h3>Disposal certificates</h3><table style="margin-top:8px"><tr><th>Certificate</th><th>Pickup</th><th>Site</th><th>Stream</th><th>Collected (kg)</th><th></th></tr>
+    ${certs.map(p=>`<tr><td><b>${p.cert}</b></td><td>${p.id}</td><td>${SITES[p.s]?.n}</td><td>${streamName(p.k)}</td><td>${p.ckg||p.kg} kg</td><td><button class="btn o sm" data-cert="${p.id}">View / Print</button></td></tr>`).join("")||'<tr><td colspan="6" class="mut">No completed disposal certificates yet.</td></tr>'}
+  </table></div>`;
+},
+incidents(){
+  return `<div class="head"><div><h1>Incidents</h1><div class="mut">Report spills, needle-stick injuries, mis-segregation, or storage breaches.</div></div></div>
+  <div class="grid g2">
+    <div class="card"><h3>Report safety incident</h3>
+      <label>Site</label><select id="isite">${siteOpts()}</select>
+      <label>Incident Title</label><input id="ititle" placeholder="e.g. Biohazard bag tear in Ward B">
+      <label>Severity</label><select id="isev"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select>
+      <label>Description</label><textarea id="idesc" rows="3" placeholder="Describe immediate containment actions..."></textarea>
+      <button class="btn bad" style="margin-top:12px;width:100%" id="addinc">Log Incident</button>
+    </div>
+    <div class="card sc"><h3>Incident register</h3><table><tr><th>ID</th><th>Site &amp; Issue</th><th>Severity</th><th>Status</th><th></th></tr>
+      ${(S.inc||[]).map(x=>`<tr><td><b>${x.id}</b></td><td>${SITES[x.s]?.n}<div class="sm mut">${x.title}</div></td><td><span class="pill ${x.sev==="High"||x.sev==="Critical"?"bad":"warn"}">${x.sev}</span></td><td><span class="pill ${x.st==="Open"?"bad":""}">${x.st}</span></td><td>${x.st==="Open"?`<button class="btn o sm" data-resinc="${x.id}">Resolve</button>`:""}</td></tr>`).join("")}
+    </table></div>
+  </div>`;
+},
+bins(){
+  return `<div class="head"><div><h1>Smart bins</h1><div class="mut">Live fill level with time-to-full prediction.</div></div></div><div class="grid g3">${bins.map(b=>{const s=sk(b.k),w=b.f>=S.set.fill;
+  return `<div class="card" style="display:flex;gap:14px"><div class="gauge"><i style="height:${b.f}%;background:${w?"#e0675c":s.c}"></i></div><div class="fl"><div style="display:flex;justify-content:space-between"><span><b>${b.id}</b> <span class="pill ${b.on?(w?"bad":""):"bad"}">${b.on?(w?"Near full":"Online"):"Offline"}</span></span><button class="btn o sm" data-delbin="${b.id}" title="Delete bin">✕</button></div><div class="sm mut">${streamName(b.k)}<br>${SITES[b.s]?.n}</div><div style="margin-top:8px"><b>${b.f.toFixed(0)}%</b> <span class="sm mut">full · fills ${b.r.toFixed(1)}%/h</span></div><div class="sm">${b.on?"Full in ~"+Math.max(0,hrs(b)).toFixed(1)+" h":"Check sensor connection"}</div><div style="margin-top:8px;display:flex;gap:6px"><button class="btn o sm" data-empty="${b.id}">Empty</button><button class="btn o sm" data-tog="${b.id}">${b.on?"Take offline":"Bring online"}</button></div></div></div>`}).join("")}</div><div class="card" style="margin-top:16px;max-width:560px"><h3>Add smart bin</h3><label>Site</label><select id="bsite">${siteOpts()}</select><label>Stream</label><select id="bk">${streamOpts()}</select><button class="btn" style="margin-top:14px;width:100%" id="addbin">Add bin</button></div>`;
+},
+sites(){
+  const es=EDIT_SITE_IDX!==null?SITES[EDIT_SITE_IDX]:null;
+  return `<div class="head"><div><h1>Healthcare sites</h1><div class="mut">Segregation performance by facility &amp; staff training tracker.</div></div></div>
+  <div class="card sc"><table><tr><th>Site</th><th>Bins</th><th>Items checked</th><th>Accuracy</th><th>Status</th><th></th></tr>${SITES.map((s,i)=>{const a=s.t?100*s.ok/s.t:100;return `<tr><td><b>${s.n}</b></td><td>${bins.filter(b=>b.s==i).length}</td><td>${s.t}</td><td style="min-width:150px"><b>${a.toFixed(1)}%</b><div class="bar"><i style="width:${a}%;background:${a<95?"#e0675c":"#14b8a6"}"></i></div></td><td><span class="pill ${a<95?"bad":""}">${a<95?"Needs training":"On track"}</span></td><td><button class="btn o sm" data-editsite="${i}">✎ Edit</button></td></tr>`}).join("")}</table></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>${es?"Edit site: "+es.n:"Add healthcare site"}</h3><label>Site name</label><input id="sname" value="${es?es.n:""}" placeholder="e.g. Hillcrest Hospital"><button class="btn" style="margin-top:14px;width:100%" id="addsite">${es?"Save site":"Add site"}</button></div>
+    <div class="card"><h3>Schedule training</h3><label>Site</label><select id="tsite">${siteOpts()}</select><label>Training Topic</label><input id="ttopic" value="BMW Rules 2016 Segregation Refresher"><label>Date</label><input id="tdate" type="date" value="${today()}"><button class="btn" style="margin-top:12px;width:100%" id="addtr">Schedule training</button>
+    <div style="margin-top:12px">${(S.trainings||[]).map(t=>`<div class="ins"><span><b>${SITES[t.s]?.n}</b><br><span class="sm mut">${t.topic} &bull; ${t.date}</span></span><span class="pill">${t.st}</span></div>`).join("")}</div></div>
+  </div>`;
+},
+users(){
+  if(USER.role!=="admin")return `<div class="card">Admin access required.</div>`;
+  return `<div class="head"><div><h1>Users</h1><div class="mut">Create accounts, reset passwords, and manage roles in MySQL.</div></div></div>
+  <div class="grid g2">
+    <div class="card"><h3>Create user</h3>
+      <label>Full Name *</label><input id="unam" placeholder="Dr. Rohan Kulkarni">
+      <label>Username / Demo Email *</label><input id="uusr" placeholder="rohan@clinic.local">
+      <div class="grid g2e"><div><label>Role</label><select id="urol"><option value="staff">Hospital Staff</option><option value="driver">Collection Driver</option><option value="admin">Admin</option></select></div><div><label>Site</label><select id="usit">${siteOpts()}</select></div></div>
+      <div class="grid g2e"><div><label>Vehicle (Drivers)</label><input id="uveh" placeholder="KA-01-BM-772"></div><div><label>Password *</label><input id="upw" type="password" placeholder="Min 4 chars"></div></div>
+      <button class="btn" style="margin-top:14px;width:100%" id="createusr">Create User</button>
+    </div>
+    <div class="card sc"><h3>Registered users (${USERS.length})</h3><table><tr><th>Name &amp; Login</th><th>Role</th><th>Actions</th></tr>
+      ${USERS.map(u=>`<tr><td><b>${u.full_name}</b><div class="sm mut">${u.username}</div></td><td><span class="pill">${u.role}</span></td><td><button class="btn o sm" data-rspw="${u.id}">Reset PW</button> ${u.id!=USER.id?`<button class="btn o sm" data-delusr="${u.id}">✕</button>`:""}</td></tr>`).join("")}
+    </table></div>
+  </div>`;
+},
+activity(){
+  return `<div class="head"><div><h1>Activity log</h1><div class="mut">Audit trail persisted in MySQL across all system users.</div></div></div>
+  <div class="card sc"><table><tr><th>Time</th><th>User</th><th>Role</th><th>Action</th><th>Details</th></tr>
+    ${ACTIVITY.map(a=>`<tr><td class="sm mut">${a.created_at||""}</td><td><b>${a.actor}</b></td><td><span class="pill">${a.role||"system"}</span></td><td>${a.action}</td><td class="sm">${a.details}</td></tr>`).join("")||'<tr><td colspan="5" class="mut">No activity recorded yet.</td></tr>'}
+  </table></div>`;
+},
+profile(){
+  return `<div class="head"><div><h1>My profile</h1><div class="mut">Update your personal details or change your password.</div></div></div>
+  <div class="grid g2">
+    <div class="card"><h3>Account details</h3>
+      <label>Full Name</label><input id="pName" value="${USER.full_name||""}">
+      <label>Username / Demo Email</label><input value="${USER.username||""}" disabled>
+      <label>Contact Email</label><input id="pEmail" value="${USER.email||""}">
+      <label>Phone</label><input id="pPhone" value="${USER.phone||""}">
+      ${USER.role==="driver"?`<label>Vehicle Number</label><input id="pVeh" value="${USER.vehicle_no||""}">`:""}
+      <button class="btn" style="margin-top:14px;width:100%" id="saveprof">Save Profile</button>
+    </div>
+    <div class="card"><h3>Change password</h3>
+      <label>New Password (min 4 chars)</label><input id="newpw" type="password" placeholder="Enter new password">
+      <button class="btn o" style="margin-top:14px;width:100%" id="changepw">Update Password</button>
+    </div>
+  </div>`;
+},
+settings(){
+  const isAdm=USER.role==="admin";
+  return `<div class="head"><div><h1>Settings</h1><div class="mut">Thresholds drive alerts, AI insights and compliance checks.</div></div></div>
+  <div class="grid g2">
+    <div class="card"><h3>Operational thresholds</h3><label>Maximum storage time: <b>${S.set.lim} h</b></label><input type="range" id="slim" min="12" max="96" step="6" value="${S.set.lim}"><label>Bin fill alert: <b>${S.set.fill}%</b></label><input type="range" id="sfill" min="50" max="95" step="5" value="${S.set.fill}">
+    <div class="tg" style="margin-top:12px"><span>Suggest pickups automatically</span><input type="checkbox" id="sauto" style="width:auto" ${S.set.auto?"checked":""}></div>
+    <div style="display:flex;gap:8px;margin-top:16px"><button class="btn o" id="backup">Backup data (JSON)</button><button class="btn o" id="reset">Reset demo data</button></div></div>
+    ${isAdm?`<div class="card"><h3>Customise (${CONFIG.appName})</h3>
+      <label>App Name</label><input id="cfgApp" value="${S.cfg.appName||CONFIG.appName}">
+      <label>Accent Colour</label><input id="cfgAcc" type="color" value="${S.cfg.accent||CONFIG.accent}" style="height:42px;padding:4px">
+      ${ST.map((st,i)=>`<label>Stream ${i+1} Name</label><input class="cfg-st" data-idx="${i}" value="${streamName(st.k)}">`).join("")}
+      <button class="btn" style="margin-top:14px;width:100%" id="savecfg">Apply Customisation</button>
+    </div>`:""}
+  </div>`;
+},
+about(){
+  return `<div class="head"><div><h1>About ${S.cfg.appName||CONFIG.appName}</h1><div class="mut">AI-Assisted Biomedical Waste Management System</div></div></div>
+  <div class="grid g2">
+    <div class="card"><h3>Problem Statement &amp; Solution</h3><p class="mut" style="line-height:1.6">Hospitals, clinics, and laboratories generate infectious, sharp, pharmaceutical, and chemical wastes that require strict segregation under India's Bio-Medical Waste Management Rules (2016). ${S.cfg.appName||CONFIG.appName} provides source-level AI segregation checks, live smart-bin fill forecasting, 5-stage pickup custody tracking, route optimisation, and instant compliance exports.</p></div>
+    <div class="card"><h3>Academic &amp; Technical Details</h3>
+      <div class="tg"><span>Submitted by</span><b>Ayush, Dept. of CSE, AMC Engineering College, Bengaluru (VTU)</b></div>
+      <div class="tg"><span>Project Guide</span><b>Prof. T K Pradeep Kumar</b></div>
+      <div class="tg"><span>Tech Stack</span><b>HTML5, CSS3, JS, PHP 8 PDO, MySQL</b></div>
+      <div class="tg" style="border:0"><span>Database Tables</span><b>users, sites, bins, records, pickups, incidents, activity, app_state</b></div>
+    </div>
+  </div>`;
+}};
+
+function renderShell(){
+  const navItems=getNavForRole(USER.role);
+  const alerts=[...over().map(l=>`${l.id} overdue (${H(l).toFixed(0)}h)`),...hot().map(b=>`${b.id} near full (${b.f.toFixed(0)}%)`),...(S.inc||[]).filter(i=>i.st==="Open").map(i=>`Incident: ${i.title}`)];
+  $("#root").innerHTML=`<div class="app">
+    <aside><div class="brand"><div class="logo">+</div><div><b id="brandTitle">${S.cfg?.appName||CONFIG.appName}</b><small>${S.cfg?.tagline||CONFIG.tagline}</small></div></div><nav id="nav"></nav></aside>
+    <main>
+      <div class="top">
+        <div class="mut"><span id="crumb"></span></div>
+        <div class="topr">
+          <div class="notif-wrap">
+            <button class="btn o sm" id="notifBtn">🔔 ${alerts.length}</button>
+            <div class="notif-pop" id="notifPop"><b>Alerts (${alerts.length})</b><div style="margin-top:6px">${alerts.map(a=>`<div class="ins sm">${a}</div>`).join("")||'<div class="sm mut" style="margin-top:6px">No active alerts.</div>'}</div></div>
+          </div>
+          <div class="user"><div class="av">${(USER.full_name||"U").slice(0,2).toUpperCase()}</div><div><b>${USER.full_name}</b><div class="sm mut">${USER.role.toUpperCase()} &bull; <a href="#" id="logoutBtn" style="color:var(--pri)">Logout</a></div></div></div>
+        </div>
+      </div>
+      <div id="view"></div>
+    </main>
+  </div>`;
+
+  $("#nav").innerHTML=`<div class="grp">WORKSPACE</div>`+navItems.map(n=>n[0]=="G"?`<div class="grp">${n[1]}</div>`:`<button data-v="${n[0]}">${ic(n[2])}${n[1]}</button>`).join("");
+  $("#nav").onclick=e=>{const b=e.target.closest("button");if(b){S.view=b.dataset.v;location.hash=S.view;render()}};
+  $("#notifBtn").onclick=e=>{e.stopPropagation();$("#notifPop").classList.toggle("on")};
+  document.onclick=()=>{$("#notifPop")?.classList.remove("on")};
+  $("#logoutBtn").onclick=async e=>{e.preventDefault();await apiCall("logout");USER=null;renderAuth()};
+  bindViewEvents();
+  render();
+}
+
+function render(){
+  if(!USER)return renderAuth();
+  const navItems=getNavForRole(USER.role);
+  if(!navItems.some(n=>n[0]===S.view))S.view="overview";
+  const n=navItems.find(x=>x[0]==S.view)||navItems[0];
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==S.view));
+  $("#crumb").innerHTML=`Operations › <b style="color:var(--tx)">${n[1]}</b>`;
+  $("#view").innerHTML=V[S.view]();
+  if($("#repSite"))$("#repSite").value=S.reportSite||"all";
+  save();
+}
+
+function bindViewEvents(){
+  const view=$("#view");
+  view.onchange=e=>{
+    if(e.target.id==="limg"){
+      const f=e.target.files[0];
+      if(f){const rd=new FileReader();rd.onload=ev=>{PENDING_IMG=ev.target.result};rd.readAsDataURL(f)}
+    }
+    if(e.target.id==="repPeriod"){S.reportPeriod=e.target.value;render()}
+    if(e.target.id==="repSite"){S.reportSite=e.target.value;render()}
+  };
+  view.oninput=e=>{
+    setTimeout(()=>save());
+    if(e.target.id=="slim")S.set.lim=+e.target.value;
+    if(e.target.id=="sfill")S.set.fill=+e.target.value;
+    if(e.target.id=="sauto")S.set.auto=e.target.checked;
+    if(e.target.type=="range"){e.target.previousElementSibling.querySelector("b").textContent=e.target.value+(e.target.id=="slim"?" h":"%")}
+  };
+  view.onclick=async e=>{
+    const t=e.target.closest("[data-go],[data-item],[data-auto],[data-col],[data-pstep],[data-delpk],[data-cert],[data-done],[data-empty],[data-tog],[data-delbin],[data-editsite],[data-resinc],[data-optcr],[data-delcr],[data-rspw],[data-delusr],#scan,#logb,#opt,#addcr,#addpk,#addsite,#addtr,#addbin,#addinc,#createusr,#saveprof,#changepw,#savecfg,#csv,#backup,#reset");
+    if(!t)return;
+    if(t.dataset.go){e.preventDefault();S.view=t.dataset.go;render()}
+    else if(t.dataset.item){S.item=t.dataset.item;render()}
+    else if(t.dataset.auto){const b=bins.find(x=>x.id==t.dataset.auto);addPk(b.s,b.k);save("Pickup Auto-Scheduled",`Auto-scheduled for ${b.id}`);render()}
+    else if(t.id=="scan"){
+      if(!S.item)return toast("Choose an item first.");
+      const si=+$("#ssite").value,pk=ITEMS[S.item],ch=$("#sbin").value,ok=pk==ch,cf=88+[...S.item].reduce((a,c)=>a+c.charCodeAt(0),0)%11+rnd();
+      S.tot++;SITES[si].t++;if(ok){S.ok++;SITES[si].ok++}
+      $("#res").innerHTML=`<div class="res ${ok?"ok":"no"}">${ok?"✅ Correct bin.":"❌ Wrong bin — move it to the "+sk(pk).d+" ("+streamName(pk)+")."}<div class="sm" style="font-weight:500">AI prediction: ${streamName(pk)} · confidence ${cf.toFixed(1)}%</div></div>`;
+      toast(ok?"Logged correct disposal":"Mis-segregation logged");save("AI Bin Check",`${S.item} at ${SITES[si].n} (${ok?"Correct":"Wrong bin"})`);
+    }
+    else if(t.id=="logb"){
+      const kg=parseFloat($("#lkg").value);if(!(kg>0))return toast("Enter a weight in kg.");
+      const s=+$("#lsite").value,k=$("#lk").value,dept=$("#ldept").value.trim()||"General Ward",notes=$("#lnotes").value.trim();
+      const id="WB-"+(S.seq++);
+      S.log.unshift({id,s,k,kg,h:0,dept,notes,img:PENDING_IMG,by:USER.full_name,t0:Date.now(),done:false});
+      PENDING_IMG=null;
+      if($("#lauto").checked)addPk(s,k,today(),true,{kg,force:true});
+      toast("Record created");save("Waste Logged",`${id}: ${kg} kg (${streamName(k)}) at ${SITES[s].n}`);render();
+    }
+    else if(t.id=="opt"){
+      const o0=routeKm(S.order),left=SITES.map((_,i)=>i),o=[];let p=CONFIG.hub;
+      while(left.length){left.sort((a,b)=>dist(p,SITES[a])-dist(p,SITES[b]));const n=left.shift();o.push(n);p=SITES[n]}
+      S.order=o;S.km=Math.max(0,o0-routeKm(o));toast("Route optimised");save("Route Optimised",`Saved ${S.km.toFixed(1)} km`);render();
+    }
+    else if(t.id=="addcr"){
+      const name=$("#crName").value.trim();if(!name)return toast("Enter route name.");
+      const stops=[...document.querySelectorAll("#crStops input:checked")].map(c=>+c.value);
+      if(!stops.length)return toast("Select at least one stop.");
+      S.customRoutes=S.customRoutes||[];
+      S.customRoutes.push({id:"CR-"+Date.now().toString().slice(-4),name,vehicle:$("#crVeh").value.trim()||"KA-01-BM-204",driver:$("#crDrv").value.trim()||"Driver",stops});
+      toast("Custom route created");save("Route Created",name);render();
+    }
+    else if(t.dataset.optcr){
+      const cr=S.customRoutes.find(x=>x.id===t.dataset.optcr);if(!cr)return;
+      const left=[...cr.stops],o=[];let p=CONFIG.hub;
+      while(left.length){left.sort((a,b)=>dist(p,SITES[a])-dist(p,SITES[b]));const n=left.shift();o.push(n);p=SITES[n]}
+      cr.stops=o;toast("Custom route optimised");save("Custom Route Optimised",cr.name);render();
+    }
+    else if(t.dataset.delcr){S.customRoutes=S.customRoutes.filter(x=>x.id!==t.dataset.delcr);save("Route Deleted",t.dataset.delcr);render()}
+    else if(t.dataset.pstep){
+      const [id,st]=t.dataset.pstep.split(":");const p=S.pk.find(x=>x.id===id);if(!p)return;
+      p.st=st;
+      if(st==="Accepted"){p.drv=USER.full_name;p.veh=USER.vehicle_no||"KA-01-BM-204"}
+      if(st==="Completed"){p.cert="CERT-BMW-"+new Date().getFullYear()+"-"+Math.floor(1000+Math.random()*9000)}
+      toast(`Pickup ${id} -> ${st}`);save("Pickup Updated",`${id} marked ${st}`);render();
+    }
+    else if(t.dataset.col){
+      const p=S.pk.find(x=>x.id==t.dataset.col);if(!p)return;
+      const w=prompt("Enter actual collected weight (kg):",p.kg||20);if(w===null)return;
+      p.st="Collected";p.ckg=parseFloat(w)||p.kg||20;p.drv=USER.full_name;p.veh=USER.vehicle_no||"KA-01-BM-204";p.mnf="MNF-"+p.id.slice(3);
+      bins.filter(b=>b.s==p.s&&b.k==p.k).forEach(b=>b.f=4);
+      S.log.filter(l=>l.s==p.s&&l.k==p.k).forEach(l=>l.done=true);
+      toast("Collected — manifest "+p.mnf);save("Waste Collected",`${p.id} collected (${p.ckg} kg)`);render();
+    }
+    else if(t.dataset.delpk){S.pk=S.pk.filter(x=>x.id!==t.dataset.delpk);save("Pickup Deleted",t.dataset.delpk);render()}
+    else if(t.dataset.cert){
+      const p=S.pk.find(x=>x.id===t.dataset.cert);if(!p)return;
+      alert(`DISPOSAL CERTIFICATE\n\nCertificate: ${p.cert}\nPickup ID: ${p.id}\nFacility: ${SITES[p.s]?.n}\nStream: ${streamName(p.k)}\nCollected Weight: ${p.ckg||p.kg} kg\nManifest: ${p.mnf||"Verified"}\nStatus: VERIFIED (BMW Rules 2016)`);
+    }
+    else if(t.dataset.done){S.log.find(l=>l.id==t.dataset.done).done=true;toast("Marked collected");save("Record Collected",t.dataset.done);render()}
+    else if(t.dataset.empty){bins.find(b=>b.id==t.dataset.empty).f=3;toast("Bin emptied");save("Bin Emptied",t.dataset.empty);render()}
+    else if(t.dataset.tog){const b=bins.find(x=>x.id==t.dataset.tog);b.on=!b.on;save("Bin Toggled",b.id);render()}
+    else if(t.dataset.delbin){const idx=bins.findIndex(b=>b.id===t.dataset.delbin);if(idx>-1)bins.splice(idx,1);toast("Bin deleted");save("Bin Deleted",t.dataset.delbin);render()}
+    else if(t.id=="addpk"){
+      addPk(+$("#psite").value,$("#pk").value,$("#pdate").value,false,{kg:+$("#pkg").value||15,pri:$("#ppri").value,slot:$("#pslot").value,force:true});
+      save("Pickup Scheduled",`Scheduled at ${SITES[+$("#psite").value].n}`);render();
+    }
+    else if(t.id=="addsite"){
+      const n=$("#sname").value.trim();if(!n)return toast("Enter a site name.");
+      if(EDIT_SITE_IDX!==null){SITES[EDIT_SITE_IDX].n=n;EDIT_SITE_IDX=null;toast("Site updated");save("Site Updated",n)}
+      else{SITES.push({n,x:10+Math.floor(rnd()*80),y:10+Math.floor(rnd()*75),ok:0,t:0});S.order.push(SITES.length-1);toast("Site added");save("Site Added",n)}
+      render();
+    }
+    else if(t.dataset.editsite!==undefined){EDIT_SITE_IDX=+t.dataset.editsite;render()}
+    else if(t.id=="addtr"){
+      S.trainings=S.trainings||[];
+      S.trainings.unshift({id:"TR-"+(S.tseq++),s:+$("#tsite").value,topic:$("#ttopic").value.trim()||"BMW Training",date:$("#tdate").value,trainer:USER.full_name,st:"Scheduled"});
+      toast("Training scheduled");save("Training Scheduled",$("#ttopic").value);render();
+    }
+    else if(t.id=="addbin"){bins.push({id:"SB-"+(101+bins.length),s:+$("#bsite").value,k:$("#bk").value,f:2,r:.6+rnd()*2,on:true});toast("Bin added");save("Bin Added",SITES[+$("#bsite").value].n);render()}
+    else if(t.id=="addinc"){
+      const title=$("#ititle").value.trim();if(!title)return toast("Enter incident title.");
+      S.inc=S.inc||[];S.inc.unshift({id:"INC-"+(S.iseq++),s:+$("#isite").value,title,sev:$("#isev").value,desc:$("#idesc").value.trim(),st:"Open",by:USER.full_name});
+      toast("Incident logged");save("Incident Reported",title);render();
+    }
+    else if(t.dataset.resinc){const x=S.inc.find(i=>i.id===t.dataset.resinc);if(x)x.st="Resolved";toast("Incident resolved");save("Incident Resolved",t.dataset.resinc);render()}
+    else if(t.id=="createusr"){
+      try{
+        const r=await apiCall("user_create",{full_name:$("#unam").value.trim(),username:$("#uusr").value.trim(),role:$("#urol").value,site_index:+$("#usit").value,vehicle_no:$("#uveh").value.trim(),password:$("#upw").value});
+        USERS=r.users;toast("User created in MySQL");render();
+      }catch(err){toast(err.message)}
+    }
+    else if(t.dataset.rspw){
+      const np=prompt("Enter new password (min 4 chars):");if(!np)return;
+      try{await apiCall("user_reset_password",{id:+t.dataset.rspw,password:np});toast("Password reset")}catch(err){toast(err.message)}
+    }
+    else if(t.dataset.delusr){
+      if(!confirm("Delete this user?"))return;
+      try{const r=await apiCall("user_delete",{id:+t.dataset.delusr});USERS=r.users;toast("User deleted");render()}catch(err){toast(err.message)}
+    }
+    else if(t.id=="saveprof"){
+      try{
+        const r=await apiCall("update_profile",{full_name:$("#pName").value.trim(),email:$("#pEmail").value.trim(),phone:$("#pPhone").value.trim(),vehicle_no:$("#pVeh")?.value.trim()||""});
+        USER=r.user;toast("Profile updated");renderShell();
+      }catch(err){toast(err.message)}
+    }
+    else if(t.id=="changepw"){
+      try{await apiCall("user_reset_password",{id:USER.id,password:$("#newpw").value});$("#newpw").value="";toast("Password updated")}catch(err){toast(err.message)}
+    }
+    else if(t.id=="savecfg"){
+      S.cfg.appName=$("#cfgApp").value.trim()||"CareCycle";
+      S.cfg.accent=$("#cfgAcc").value;
+      S.cfg.streams=[...document.querySelectorAll(".cfg-st")].map(el=>el.value.trim()||"Stream");
+      applyThemeCfg();toast("Customisation saved");save("Customised App",S.cfg.appName);renderShell();
+    }
+    else if(t.id=="csv"){
+      const r=[["QR","Site","Department","Stream","kg","Stored h","Status"],...S.log.map(l=>[l.id,SITES[l.s]?.n,l.dept||"",streamName(l.k),l.kg,l.done?"":H(l).toFixed(1),l.done?"Collected":od(l)?"Overdue":"Within limit"])];
+      const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([r.map(x=>x.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n")],{type:"text/csv"}));a.download="carecycle-log.csv";a.click();
+    }
+    else if(t.id=="backup"){
+      const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({S,bins,SITES},null,2)],{type:"application/json"}));a.download="carecycle-backup.json";a.click();
+    }
+    else if(t.id=="reset"){
+      if(confirm("Reset all demo data?")){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
+    }
+  };
+}
+
+setInterval(()=>{
+  if(!USER)return;
+  bins.forEach(b=>{if(b.on){b.f=Math.min(100,b.f+b.r*.2)}});
+  S.prog=Math.min(100,S.prog+.4);if(S.prog>=100)S.prog=8;
+  if(S.set.auto)hot().forEach(b=>addPk(b.s,b.k,null,true));
+  const f=document.activeElement;
+  if(["overview","bins"].includes(S.view)&&!(f&&f.closest&&f.closest("#view select,#view input,#view textarea")))render();
+  else save();
+},3000);
+
+(async function boot(){
+  const h=location.hash.slice(1);if(h)S.view=h;
+  try{
+    const s=await apiCall("session");
+    if(s.user){await onSignedIn(s.user)}else{renderAuth()}
+  }catch(e){renderAuth()}
+})();
+</script></body></html>
